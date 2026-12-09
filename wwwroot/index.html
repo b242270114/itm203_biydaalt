@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ресторан | Ширээ захиалга</title>
+<style>
+:root{--bg:#14100d;--card:#201913;--gold:#c9a15b;--text:#f3ebe0;--muted:#a89a88;--line:#3a2e24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:600}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:rgba(20,16,13,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .logo{font:700 24px Georgia,serif;color:var(--gold);letter-spacing:2px}
+nav a{color:var(--text);text-decoration:none;margin-left:28px;font-size:15px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6%;
+ background:linear-gradient(rgba(20,16,13,.55),rgba(20,16,13,.85)),url(images/hero.jpg) center/cover,linear-gradient(135deg,#3b2417,#14100d)}
+.hero h1{font-size:clamp(38px,6vw,76px);letter-spacing:2px}
+.hero p{color:var(--muted);font-size:20px;margin:18px auto 34px;max-width:620px}
+.btn{display:inline-block;background:var(--gold);color:#1a120b;border:0;padding:14px 38px;font-size:16px;font-weight:600;border-radius:4px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:#e0b872}
+section{padding:100px 6%}
+.title{text-align:center;margin-bottom:50px}
+.title h2{font-size:40px}
+.title span{color:var(--gold);letter-spacing:4px;font-size:13px;text-transform:uppercase}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:1300px;margin:auto}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.dish .img{height:240px;background-size:cover;background-position:center;background-color:#33231a}
+.dish div.t{padding:22px}
+.dish h3{color:var(--gold);margin-bottom:6px}
+.dish p{color:var(--muted);font-size:15px}
+.dish b{display:block;margin-top:10px}
+#reserve{background:#1a140f}
+.wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;max-width:1300px;margin:auto}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav a{display:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:34px}
+.panel h3{font-size:24px;margin-bottom:22px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;letter-spacing:1px;text-transform:uppercase}
+input,select,textarea{width:100%;padding:12px 14px;background:#14100d;border:1px solid var(--line);color:var(--text);border-radius:4px;font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#msg{margin-top:16px;font-size:15px;min-height:22px}
+.ok{color:#7fd18b}.err{color:#ff8b7d}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--gold);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line)}
+.del{background:none;border:1px solid #7a3a33;color:#ff8b7d;padding:5px 12px;border-radius:4px;cursor:pointer}
+.del:hover{background:#7a3a33;color:#fff}
+.empty{color:var(--muted);padding:20px 0}
+footer{text-align:center;padding:40px;color:var(--muted);border-top:1px solid var(--line);font-size:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">MY RESTAURANT</div>
+  <div><a href="#home">Нүүр</a><a href="#menu">Цэс</a><a href="#reserve">Захиалга</a></div>
+</nav>
+
+<header class="hero" id="home">
+  <div>
+    <h1>Мартагдашгүй үдшийн<br>таны ширээ</h1>
+    <p>Шилдэг тогооч нарын бэлтгэсэн хоол, тансаг уур амьсгал. Ширээгээ урьдчилан захиалаарай.</p>
+    <a href="#reserve" class="btn">Ширээ захиалах</a>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="title"><span>Онцлох хоол</span><h2>Манай цэс</h2></div>
+  <div class="grid3">
+    <div class="dish"><div class="img" style="background-image:url(images/food1.jpg)"></div><div class="t"><h3>Шарсан үхрийн стейк</h3><p>Мөөгний соус, шарсан ногоотой.</p><b>45,000₮</b></div></div>
+    <div class="dish"><div class="img" style="background-image:url(images/food2.jpg)"></div><div class="t"><h3>Далайн хоолны паста</h3><p>Сам хорхой, наймалж, сүүтэй соус.</p><b>32,000₮</b></div></div>
+    <div class="dish"><div class="img" style="background-image:url(images/food3.jpg)"></div><div class="t"><h3>Шоколадан десерт</h3><p>Халуун шоколад, зайрмагтай.</p><b>18,000₮</b></div></div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="title"><span>Онлайн захиалга</span><h2>Ширээ захиалах</h2></div>
+  <div class="wrap">
+    <div class="panel">
+      <h3>Захиалгын форм</h3>
+      <label>Нэр</label><input id="name" placeholder="Таны нэр">
+      <label>Утас</label><input id="phone" placeholder="9911 2233">
+      <div class="row">
+        <div><label>Огноо</label><input type="date" id="date"></div>
+        <div><label>Цаг</label><select id="time"></select></div>
+      </div>
+      <div class="row">
+        <div><label>Хүний тоо</label><input type="number" id="guests" min="1" max="20" value="2"></div>
+        <div><label>Ширээ №</label><select id="table"></select></div>
+      </div>
+      <label>Тэмдэглэл</label><textarea id="note" rows="3" placeholder="Төрсөн өдөр, онцгой хүсэлт..."></textarea>
+      <br><button class="btn" style="width:100%" onclick="save()">Захиалах</button>
+      <div id="msg"></div>
+    </div>
+    <div class="panel">
+      <h3>Захиалгын жагсаалт</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Нэр</th><th>Утас</th><th>Огноо</th><th>Цаг</th><th>Хүн</th><th>Ширээ</th><th></th></tr></thead>
+        <tbody id="list"></tbody>
+      </table></div>
+      <div id="empty" class="empty" style="display:none">Одоогоор захиалга алга.</div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 My Restaurant · Улаанбаатар · Утас: 7700-0000</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const t = $('time'), tb = $('table');
+for (let h = 10; h <= 22; h++) for (const m of ['00','30']) t.add(new Option(`${String(h).padStart(2,'0')}:${m}`));
+for (let i = 1; i <= 12; i++) tb.add(new Option(i));
+$('date').min = $('date').value = new Date().toISOString().slice(0,10);
+
+async function load() {
+  const rows = await (await fetch('/api/reservations')).json();
+  $('empty').style.display = rows.length ? 'none' : 'block';
+  $('list').innerHTML = rows.map(r => `<tr>
+    <td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${r.date}</td><td>${r.time}</td>
+    <td>${r.guests}</td><td>${r.tableNo}</td>
+    <td><button class="del" onclick="del(${r.id})">Устгах</button></td></tr>`).join('');
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function save() {
+  const body = { name: $('name').value, phone: $('phone').value, date: $('date').value, time: t.value,
+                 guests: +$('guests').value, tableNo: +tb.value, note: $('note').value };
+  const res = await fetch('/api/reservations', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const data = await res.json();
+  $('msg').className = res.ok ? 'ok' : 'err';
+  $('msg').textContent = data.message;
+  if (res.ok) { $('name').value = $('phone').value = $('note').value = ''; load(); }
+}
+async function del(id) {
+  if (!confirm('Устгах уу?')) return;
+  await fetch('/api/reservations/' + id, { method:'DELETE' });
+  load();
+}
+load();
+</script>
+</body>
+</html>
